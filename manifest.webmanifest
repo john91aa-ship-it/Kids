@@ -1,0 +1,16 @@
+{
+  "name": "RekenAvontuur",
+  "short_name": "Rekenen",
+  "description": "Een toegankelijk rekenspel voor groep 2 tot en met 5.",
+  "copyright": "© 2026 Jan Brink. Alle rechten voorbehouden.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef5ff",
+  "theme_color": "#3448b8",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
