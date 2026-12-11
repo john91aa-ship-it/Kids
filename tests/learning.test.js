@@ -1,0 +1,22 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const config = require('../src/config.js');
+const learning = require('../src/learning.js');
+const gameplay = require('../src/gameplay.js');
+
+assert.deepEqual(config.MISSION_ORDER, ['race', 'forest', 'shop', 'river', 'clock', 'rescue']);
+assert.deepEqual(config.curriculumFor(2).race, ['count', 'next']);
+assert.ok(config.curriculumFor(5).rescue.includes('fraction'));
+
+const plusSteps = learning.stepsFor('plus', { a: 4, b: 3, hint: '' });
+assert.equal(plusSteps[0], 'Begin met 4.');
+assert.ok(plusSteps.every(step => !step.includes('7')));
+assert.equal(learning.phaseFor(0, 6), 'Samen ontdekken');
+assert.equal(learning.phaseFor(5, 6), 'Reddingsproef');
+
+const river = gameplay.missionProgress('river', 2, 6);
+assert.match(river.label, /brugplank/);
+assert.match(gameplay.successMessage('shop'), /winkelmand/);
+
+console.log('Alle leertests zijn geslaagd.');
