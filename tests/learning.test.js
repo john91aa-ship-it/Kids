@@ -10,7 +10,8 @@ assert.deepEqual(config.curriculumFor(2).race, ['count', 'next']);
 assert.ok(config.curriculumFor(5).rescue.includes('fraction'));
 
 const plusSteps = learning.stepsFor('plus', { a: 4, b: 3, hint: '' });
-assert.equal(plusSteps[0], 'Begin met 4.');
+assert.equal(plusSteps[0], 'Zet je vinger op 4.');
+assert.equal(learning.stepsFor('plus', { a: 2, b: 9 })[0], 'Zet je vinger op 9.');
 assert.ok(plusSteps.every(step => !step.includes('7')));
 assert.equal(learning.phaseFor(0, 6), 'Samen ontdekken');
 assert.equal(learning.phaseFor(5, 6), 'Reddingsproef');
