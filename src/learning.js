@@ -24,7 +24,13 @@
     divide: q => [`Verdeel ${q.a} eerlijk.`, `Gebruik ${q.b} gelijke vakken.`, `Tel hoeveel ieder vak krijgt.`],
     money: q => [`Leg €${q.a} klaar.`, `Haal €${q.b} weg.`, `Tel het geld dat overblijft.`],
     clock: () => ['De korte wijzer vertelt het uur.', 'De lange wijzer vertelt de minuten.', 'Lees ze in die volgorde.'],
-    story: q => [`Leg eerst ${q.a} neer.`, `Leg er ${q.b} naast.`, `Tel nu alles één keer.`]
+    story: q => [`Leg eerst ${q.a} neer.`, `Leg er ${q.b} naast.`, `Tel nu alles één keer.`],
+    decimal: () => ['Zet de komma’s precies onder elkaar.', 'Reken eerst de honderdsten en tienden uit.', 'Controleer daarna het hele getal.'],
+    percent: q => [`${q.a}% betekent ${q.a} van elke 100.`, 'Bereken eerst 10% of 1%.', 'Bouw daarmee het gevraagde percentage op.'],
+    ratio: q => [`Lees de verhouding ${q.a} op ${q.b}.`, 'Zoek hoeveel keer de hoeveelheid verandert.', 'Vermenigvuldig beide delen met hetzelfde getal.'],
+    area: q => [`De lengte is ${q.a}.`, `De breedte is ${q.b}.`, 'Oppervlakte = lengte × breedte.'],
+    scale: q => [`Lees hoeveel 1 cm in het echt is.`, 'Meet of gebruik de lengte op de kaart.', 'Vermenigvuldig met het schaalgetal.'],
+    average: q => ['Tel alle waarden bij elkaar op.', 'Tel hoeveel waarden er zijn.', 'Deel de som door dat aantal.']
   };
 
   function stepsFor(type, question) {
