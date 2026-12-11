@@ -20,7 +20,10 @@
     2: { race: ['count', 'next'], forest: ['compare', 'plus'], shop: ['count', 'story'], river: ['minus', 'split'], clock: ['clock', 'next'], rescue: ['count', 'plus', 'minus', 'story'] },
     3: { race: ['plus', 'minus'], forest: ['next', 'compare', 'place'], shop: ['money', 'story'], river: ['plus', 'minus', 'split'], clock: ['clock', 'place'], rescue: ['plus', 'minus', 'money', 'clock'] },
     4: { race: ['plus', 'minus'], forest: ['tables', 'place'], shop: ['money', 'story'], river: ['divide', 'measure'], clock: ['clock', 'fraction'], rescue: ['tables', 'divide', 'money', 'clock'] },
-    5: { race: ['plus', 'minus'], forest: ['tables', 'place'], shop: ['money', 'story'], river: ['divide', 'measure'], clock: ['clock', 'fraction'], rescue: ['plus', 'minus', 'tables', 'divide', 'fraction', 'money'] }
+    5: { race: ['plus', 'minus'], forest: ['tables', 'place'], shop: ['money', 'story'], river: ['divide', 'measure'], clock: ['clock', 'fraction'], rescue: ['plus', 'minus', 'tables', 'divide', 'fraction', 'money'] },
+    6: { race: ['plus', 'minus', 'decimal'], forest: ['tables', 'divide', 'place'], shop: ['money', 'percent'], river: ['fraction', 'measure', 'area'], clock: ['clock', 'ratio'], rescue: ['decimal', 'fraction', 'percent', 'ratio', 'area'] },
+    7: { race: ['decimal', 'percent'], forest: ['fraction', 'ratio'], shop: ['money', 'percent'], river: ['area', 'scale'], clock: ['clock', 'average'], rescue: ['decimal', 'fraction', 'percent', 'ratio', 'scale', 'average'] },
+    8: { race: ['decimal', 'percent'], forest: ['fraction', 'ratio'], shop: ['money', 'percent'], river: ['area', 'scale'], clock: ['average', 'clock'], rescue: ['decimal', 'fraction', 'percent', 'ratio', 'area', 'scale', 'average'] }
   };
 
   function curriculumFor(group) {
