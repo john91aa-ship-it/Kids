@@ -8,6 +8,9 @@ const gameplay = require('../src/gameplay.js');
 assert.deepEqual(config.MISSION_ORDER, ['race', 'forest', 'shop', 'river', 'clock', 'rescue']);
 assert.deepEqual(config.curriculumFor(2).race, ['count', 'next']);
 assert.ok(config.curriculumFor(5).rescue.includes('fraction'));
+assert.ok(config.curriculumFor(6).rescue.includes('percent'));
+assert.ok(config.curriculumFor(7).rescue.includes('scale'));
+assert.ok(config.curriculumFor(8).rescue.includes('average'));
 
 const plusSteps = learning.stepsFor('plus', { a: 4, b: 3, hint: '' });
 assert.equal(plusSteps[0], 'Zet je vinger op 4.');
