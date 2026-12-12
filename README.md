@@ -25,12 +25,13 @@ Tante Chantal is een Progressive Web App (PWA). De app werkt op Android en iPhon
 
 De spel- en leerlogica staat in kleine modules onder `src/`. `campaign.js` beheert de hoofdstukken en ontgrendeling, `config.js` de leerlijnen, `learning.js` de hints en `gameplay.js` de spelterugkoppeling.
 
-`character.js` bevat de leeftijdsgerichte teksten van Tante Chantal. Haar rol als hypotheekadviseur is voor kinderen vertaald naar dromen bouwen, een plan maken en stap voor stap groeien. De illustratie staat in `assets/tante-chantal.png`.
+`questions.js` maakt en controleert alle rekenvragen en zorgt dat het juiste antwoord altijd tussen de antwoordknoppen blijft staan. `character.js` bevat de leeftijdsgerichte teksten van Tante Chantal. Haar rol als hypotheekadviseur is voor kinderen vertaald naar dromen bouwen, een plan maken en stap voor stap groeien. De illustratie staat in `assets/tante-chantal.png`.
 
 ## Kwaliteitscontrole
 
 ```bash
 node tests/learning.test.js
+node tests/questions.test.js
 node tests/campaign.test.js
 node tests/game-ui.test.js
 node tests/pet-ui.test.js

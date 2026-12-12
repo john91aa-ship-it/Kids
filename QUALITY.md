@@ -6,6 +6,8 @@ Iedere versie wordt gecontroleerd op:
 
 - campagnevoortgang en vergrendeling van alle vijf hoofdstukken;
 - antwoordkeuze, invoervelden, hints, feedback en herhaalde moeilijke vragen;
+- automatische controle van alle twintig vraagsoorten voor groep 2 tot en met 8, inclusief de tafels 1 tot en met 10;
+- het juiste antwoord blijft altijd beschikbaar wanneer een spel drie of vier antwoordknoppen toont;
 - vaste vraagvolgorde: doel, instructie, vraag, antwoord, feedback en vervolgactie;
 - Rekenrace 3D, Wolkenredding, Sleutelbaai, Sterrenvlucht en Schaduwpoort;
 - Tante Chantal gebruikt haar vaste illustratie en leeftijdsgerichte coaching voor groep 2–3, 4–5 en 6–8;
