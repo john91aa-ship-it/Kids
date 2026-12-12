@@ -1,6 +1,6 @@
 /* © 2026 Jan Brink. Alle rechten voorbehouden. */
-const CACHE='tante-chantal-v38';
-const ASSETS=['./','./index.html','./help.js','./src/config.js','./src/questions.js?v=38','./src/learning.js','./src/gameplay.js','./src/campaign.js','./src/game-ui.js?v=32-1','./src/character.js?v=37','./src/character.css?v=37','./src/pet-ui.js?v=37','./assets/tante-chantal.png','./manifest.webmanifest','./icons/tante-chantal-icon.png'];
+const CACHE='tante-chantal-v39';
+const ASSETS=['./','./index.html','./help.js','./src/config.js?v=39','./src/questions.js?v=39','./src/learning.js','./src/gameplay.js','./src/campaign.js?v=39','./src/game-ui.js?v=32-1','./src/character.js?v=39','./src/voice.js?v=39','./src/character.css?v=37','./src/pet-ui.js?v=37','./assets/tante-chantal.png','./manifest.webmanifest','./icons/tante-chantal-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch', event => {
