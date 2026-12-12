@@ -6,7 +6,7 @@
   'use strict';
 
   function missionProgress(mode, index, total) {
-    const mission = config.MISSIONS[mode] || { icon: '🦊', action: 'Ga verder' };
+    const mission = config.MISSIONS[mode] || { icon: '🔑', action: 'Ga verder' };
     const completed = Math.min(index, total);
     return {
       label: mission.action,

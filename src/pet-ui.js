@@ -7,19 +7,19 @@
   'use strict';
 
   const STATES = {
-    hungry: { title: 'Tante Chantal heeft trek', message: 'Geef mij een appel, dan kan ik weer mee op avontuur!', label: 'Tante Chantal kijkt hongerig' },
-    tired: { title: 'Tante Chantal is moe', message: 'Een dutje geeft mij weer energie.', label: 'Tante Chantal kijkt slaperig' },
-    grubby: { title: 'Tante Chantal wil in bad', message: 'Na het wassen glanst mijn vacht weer.', label: 'Tante Chantal wil graag gewassen worden' },
-    happy: { title: 'Tante Chantal is blij!', message: 'Zullen we samen spelen en Lumi helpen?', label: 'Tante Chantal kijkt heel blij' },
-    ready: { title: 'Tante Chantal staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Tante Chantal kijkt vriendelijk' }
+    hungry: { title: 'Ons plan mist een bouwsteen', message: 'Pak een rekensteen. Eén goede stap maakt het plan sterker.', label: 'Tante Chantal houdt haar bouwplan klaar' },
+    tired: { title: 'Tijd voor een denkpauze', message: 'Even rustig ademhalen. Daarna kiezen we samen de volgende stap.', label: 'Tante Chantal neemt een rustige denkpauze' },
+    grubby: { title: 'Het bouwplan kan scherper', message: 'We bekijken wat al klopt en verbeteren daarna precies één stap.', label: 'Tante Chantal bekijkt het bouwplan' },
+    happy: { title: 'Tante Chantal ziet jouw groei!', message: 'Jij durft te proberen. Daar begint iedere sterke oplossing mee.', label: 'Tante Chantal staat trots met haar gouden sleutel' },
+    ready: { title: 'Klaar om te bouwen', message: 'Geef een high-five of kies samen een slimme volgende stap.', label: 'Tante Chantal staat klaar met haar bouwplan' }
   };
 
   const CARE = {
-    pet: { icon: '💛', title: 'Dat is lief!', message: 'Nog een aai, alsjeblieft!', sound: 'Dat vind ik lief!', cost: 0, change: { happy: 5 } },
-    feed: { icon: '🍎', title: 'Hap, knabbel, knars!', message: 'Wat een lekkere appel. Mijn buikje is weer blij!', sound: 'Mmm, lekker!', cost: 2, change: { food: 25, happy: 4 } },
-    wash: { icon: '🫧', title: 'Spetter, spatter!', message: 'Mijn vacht glanst weer helemaal.', sound: 'Ik ben weer helemaal schoon!', cost: 2, change: { clean: 30, happy: 3 } },
-    sleep: { icon: '🌙', title: 'Even uitrusten…', message: 'Slaap lekker. Straks kan ik weer op avontuur!', sound: 'Welterusten!', cost: 2, change: { energy: 35, happy: 3 } },
-    play: { icon: '🪶', title: 'Vang de veer!', message: 'Hihi, nog een keer! Samen spelen is leuk.', sound: 'Kom, we gaan spelen!', cost: 1, change: { happy: 18, energy: -5 } }
+    pet: { icon: '🙌', title: 'High-five!', message: 'Jij probeert het gewoon. Dat is echte rekenmoed!', sound: 'High five! Jij durft te proberen.', cost: 0, change: { happy: 5 } },
+    feed: { icon: '🧱', title: 'Een sterke rekensteen', message: 'Mooi! Met deze stap wordt ons plan steviger.', sound: 'Dat is een sterke rekensteen!', cost: 2, change: { food: 25, happy: 4 } },
+    wash: { icon: '🗺️', title: 'Bouwplan bekeken', message: 'We weten wat al klopt en wat de volgende stap wordt.', sound: 'Eerst het plan, dan de sleutel.', cost: 2, change: { clean: 30, happy: 3 } },
+    sleep: { icon: '🌤️', title: 'Denkpauze genomen', message: 'Je hoofd is weer fris. Nu kunnen we slim verder.', sound: 'Rustig denken helpt je verder.', cost: 2, change: { energy: 35, happy: 3 } },
+    play: { icon: '🔑', title: 'Sleutelmissie!', message: 'Samen zoeken we de stap die de volgende deur opent.', sound: 'Klaar voor de sleutelmissie!', cost: 1, change: { happy: 18, energy: -5 } }
   };
 
   function value(number, fallback = 70) {
@@ -59,38 +59,11 @@
     return { ok: true, pet: next, action, ...config };
   }
 
-  function expression(id) {
-    if (id === 'tired') return '<path d="M72 99q9 7 18 0M130 99q9 7 18 0" class="milo-eye-line"/><path d="M103 125q8-5 16 0" class="milo-mouth"/>';
-    if (id === 'hungry') return '<circle cx="81" cy="99" r="7" class="milo-eye"/><circle cx="139" cy="99" r="7" class="milo-eye"/><circle cx="110" cy="125" r="7" class="milo-mouth-fill"/>';
-    if (id === 'grubby') return '<circle cx="81" cy="99" r="7" class="milo-eye"/><circle cx="139" cy="99" r="7" class="milo-eye"/><path d="M101 127q9-5 18 0" class="milo-mouth"/>';
-    return '<path d="M72 98q9-10 18 0M130 98q9-10 18 0" class="milo-eye-line"/><path d="M99 122q11 13 22 0" class="milo-mouth"/>';
-  }
-
   function mascot(pet = {}, options = {}) {
     const state = status(pet);
     const variant = options.variant === 'hero' ? 'hero' : 'room';
     return `<div class="milo-pet milo-pet--${variant} mood-${state.id}" role="img" aria-label="${state.label}">
-      <svg class="milo-svg" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
-        <ellipse class="milo-shadow" cx="110" cy="204" rx="68" ry="11"/>
-        <g class="milo-tail"><path class="milo-orange" d="M155 167c47-5 52-47 31-58-11-6-20 1-16 11 8 21-4 30-28 32z"/><path class="milo-cream" d="M184 109c11 5 15 18 10 29-8-4-15-10-20-17-4-7 1-15 10-12z"/></g>
-        <ellipse class="milo-orange" cx="110" cy="166" rx="51" ry="43"/>
-        <ellipse class="milo-cream" cx="110" cy="171" rx="27" ry="31"/>
-        <ellipse class="milo-orange" cx="77" cy="199" rx="23" ry="10"/><ellipse class="milo-orange" cx="143" cy="199" rx="23" ry="10"/>
-        <g class="milo-head">
-          <path class="milo-orange" d="M61 79 66 28l36 31c6-2 12-2 17 0l35-31 6 52c10 12 14 27 10 43-7 30-30 47-60 47s-53-17-60-47c-4-16 1-32 11-44z"/>
-          <path class="milo-ear" d="m72 44 21 20-25 9zM148 44l-21 20 25 9z"/>
-          <path class="milo-cream" d="M64 113c10-7 24-5 35 6l11 12 11-12c11-11 25-13 35-6-3 29-20 46-46 46s-43-17-46-46z"/>
-          ${expression(state.id)}
-          <path class="milo-nose" d="m103 113 7-5 7 5-7 7z"/>
-          <circle class="milo-cheek" cx="72" cy="122" r="7"/><circle class="milo-cheek" cx="148" cy="122" r="7"/>
-          ${state.id === 'grubby' ? '<circle class="milo-mud" cx="148" cy="86" r="6"/><circle class="milo-mud" cx="158" cy="96" r="4"/>' : ''}
-        </g>
-        <path class="milo-collar" d="M75 153q35 18 70 0l-3 13q-32 17-64 0z"/>
-        <circle class="milo-tag" cx="110" cy="169" r="10"/><path class="milo-tag-star" d="m110 162 2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/>
-        <g class="milo-paws"><ellipse class="milo-orange" cx="75" cy="172" rx="17" ry="11"/><ellipse class="milo-orange" cx="145" cy="172" rx="17" ry="11"/></g>
-        ${state.id === 'happy' ? '<g class="milo-heart"><path d="M176 66c-12-10-26 7 0 25 26-18 12-35 0-25z"/></g>' : ''}
-        ${state.id === 'tired' ? '<g class="milo-sleep"><text x="169" y="76">Z</text><text x="187" y="52">z</text></g>' : ''}
-      </svg>
+      <img class="chantal-sprite" src="./assets/tante-chantal.png" alt="" draggable="false">
     </div>`;
   }
 

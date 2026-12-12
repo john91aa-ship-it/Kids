@@ -14,7 +14,7 @@
   };
 
   function mode(id) {
-    return MODES[id] || { icon: '🦊', answerIcon: '✨', prompt: 'Kies het juiste antwoord', scene: 'Rekenmissie' };
+    return MODES[id] || { icon: '🔑', answerIcon: '✨', prompt: 'Kies het juiste antwoord', scene: 'Rekenmissie' };
   }
 
   function answerLabel(id, value) {

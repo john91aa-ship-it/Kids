@@ -6,11 +6,11 @@
   'use strict';
 
   const CHAPTERS = [
-    { id: 'race3d', icon: '🏎️💎', title: 'Het gestolen licht', scene: '🦊🏎️ ✨ 🌑', goal: 'Achtervolg de schaduwkar en win Lumi’s lichtkristal terug.', action: 'Kies de juiste antwoordpoort om de kar in te halen.', reward: '💎 Lichtkristal' },
-    { id: 'balloon', icon: '🎈🌩️', title: 'Storm boven het bos', scene: '🦊🎈 🌩️ 🐿️', goal: 'Red de bosdieren uit de schaduwstorm.', action: 'Bereken de windcode zodat de ballon naar het juiste dier vliegt.', reward: '🪶 Windveer' },
-    { id: 'treasure', icon: '🗺️🔑', title: 'Sleutelbaai', scene: '🦊 🏝️ 🔑 🏰', goal: 'Vind de magische sleutel voor Lumi’s kasteel.', action: 'Los het runeteken op om het juiste zandvak te openen.', reward: '🔑 Kasteelsleutel' },
-    { id: 'rocket', icon: '🚀🌟', title: 'De sterrenvlucht', scene: '🦊🚀 ⭐ 🗼', goal: 'Breng het licht naar de donkere uitkijktoren.', action: 'Bereken de brandstofcode en houd de raket op koers.', reward: '🌟 Sterrenkern' },
-    { id: 'duel', icon: '🛡️🏰', title: 'De laatste schaduwpoort', scene: '🦊🛡️ 🏰 🦉', goal: 'Breek de schaduwstenen en bevrijd Lumi.', action: 'Kies de steen met de juiste uitkomst.', reward: '🦉 Lumi gered' }
+    { id: 'race3d', icon: '🏎️💎', title: 'Het gestolen licht', scene: '🏎️ ✨ 🌑', goal: 'Achtervolg de schaduwkar en win Lumi’s lichtkristal terug.', action: 'Kies de juiste antwoordpoort om de kar in te halen.', reward: '💎 Lichtkristal' },
+    { id: 'balloon', icon: '🎈🌩️', title: 'Storm boven het bos', scene: '🎈 🌩️ 🐿️', goal: 'Red de bosdieren uit de schaduwstorm.', action: 'Bereken de windcode zodat de ballon naar het juiste dier vliegt.', reward: '🪶 Windveer' },
+    { id: 'treasure', icon: '🗺️🔑', title: 'Sleutelbaai', scene: '🏝️ 🔑 🏰', goal: 'Vind de magische sleutel voor Lumi’s kasteel.', action: 'Los het runeteken op om het juiste zandvak te openen.', reward: '🔑 Kasteelsleutel' },
+    { id: 'rocket', icon: '🚀🌟', title: 'De sterrenvlucht', scene: '🚀 ⭐ 🗼', goal: 'Breng het licht naar de donkere uitkijktoren.', action: 'Bereken de brandstofcode en houd de raket op koers.', reward: '🌟 Sterrenkern' },
+    { id: 'duel', icon: '🛡️🏰', title: 'De laatste schaduwpoort', scene: '🛡️ 🏰 🦉', goal: 'Breek de schaduwstenen en bevrijd Lumi.', action: 'Kies de steen met de juiste uitkomst.', reward: '🦉 Lumi gered' }
   ];
 
   const DOMAINS = {
