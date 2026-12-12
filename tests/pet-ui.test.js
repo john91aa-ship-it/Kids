@@ -12,7 +12,7 @@ assert.equal(petUI.mood({ food: 60, energy: 60, clean: 60, happy: 60 }), 'ready'
 const mascot = petUI.mascot({ food: 90, energy: 90, clean: 90, happy: 90 });
 assert.match(mascot, /<svg/);
 assert.match(mascot, /mood-happy/);
-assert.match(mascot, /aria-label="Milo kijkt heel blij"/);
+assert.match(mascot, /aria-label="Stephanie kijkt heel blij"/);
 assert.match(mascot, /milo-heart/);
 
 console.log('Alle huisdiertests zijn geslaagd.');
