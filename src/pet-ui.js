@@ -7,11 +7,11 @@
   'use strict';
 
   const STATES = {
-    hungry: { title: 'Milo heeft trek', message: 'Geef mij een appel, dan kan ik weer mee op avontuur!', label: 'Milo kijkt hongerig' },
-    tired: { title: 'Milo is moe', message: 'Een dutje geeft mij weer energie.', label: 'Milo kijkt slaperig' },
-    grubby: { title: 'Milo wil in bad', message: 'Na het wassen glanst mijn vacht weer.', label: 'Milo wil graag gewassen worden' },
-    happy: { title: 'Milo is blij!', message: 'Zullen we samen spelen en Lumi helpen?', label: 'Milo kijkt heel blij' },
-    ready: { title: 'Milo staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Milo kijkt vriendelijk' }
+    hungry: { title: 'Stephanie heeft trek', message: 'Geef mij een appel, dan kan ik weer mee op avontuur!', label: 'Stephanie kijkt hongerig' },
+    tired: { title: 'Stephanie is moe', message: 'Een dutje geeft mij weer energie.', label: 'Stephanie kijkt slaperig' },
+    grubby: { title: 'Stephanie wil in bad', message: 'Na het wassen glanst mijn vacht weer.', label: 'Stephanie wil graag gewassen worden' },
+    happy: { title: 'Stephanie is blij!', message: 'Zullen we samen spelen en Lumi helpen?', label: 'Stephanie kijkt heel blij' },
+    ready: { title: 'Stephanie staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Stephanie kijkt vriendelijk' }
   };
 
   function value(number, fallback = 70) {
