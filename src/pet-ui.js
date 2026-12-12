@@ -14,6 +14,14 @@
     ready: { title: 'Stephanie staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Stephanie kijkt vriendelijk' }
   };
 
+  const CARE = {
+    pet: { icon: '💛', title: 'Dat is lief!', message: 'Nog een aai, alsjeblieft!', sound: 'Dat vind ik lief!', cost: 0, change: { happy: 5 } },
+    feed: { icon: '🍎', title: 'Hap, knabbel, knars!', message: 'Wat een lekkere appel. Mijn buikje is weer blij!', sound: 'Mmm, lekker!', cost: 2, change: { food: 25, happy: 4 } },
+    wash: { icon: '🫧', title: 'Spetter, spatter!', message: 'Mijn vacht glanst weer helemaal.', sound: 'Ik ben weer helemaal schoon!', cost: 2, change: { clean: 30, happy: 3 } },
+    sleep: { icon: '🌙', title: 'Even uitrusten…', message: 'Slaap lekker. Straks kan ik weer op avontuur!', sound: 'Welterusten!', cost: 2, change: { energy: 35, happy: 3 } },
+    play: { icon: '🪶', title: 'Vang de veer!', message: 'Hihi, nog een keer! Samen spelen is leuk.', sound: 'Kom, we gaan spelen!', cost: 1, change: { happy: 18, energy: -5 } }
+  };
+
   function value(number, fallback = 70) {
     const parsed = Number(number);
     return Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : fallback;
@@ -30,6 +38,25 @@
   function status(pet = {}) {
     const id = mood(pet);
     return { id, ...STATES[id] };
+  }
+
+  function care(pet = {}, action = 'pet') {
+    const config = CARE[action];
+    const current = {
+      ...pet,
+      food: value(pet.food, 80),
+      clean: value(pet.clean, 80),
+      energy: value(pet.energy, 80),
+      happy: value(pet.happy, 80),
+      coins: Math.max(0, Math.floor(Number(pet.coins) || 0))
+    };
+    if (!config) return { ok: false, reason: 'unknown', pet: current };
+    if (current.coins < config.cost) return { ok: false, reason: 'coins', pet: current, ...config };
+    const next = { ...current, coins: current.coins - config.cost };
+    Object.entries(config.change).forEach(([key, amount]) => {
+      next[key] = value(next[key] + amount, 80);
+    });
+    return { ok: true, pet: next, action, ...config };
   }
 
   function expression(id) {
@@ -67,5 +94,5 @@
     </div>`;
   }
 
-  return { STATES, mood, status, mascot };
+  return { STATES, CARE, mood, status, care, mascot };
 });
