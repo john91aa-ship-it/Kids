@@ -7,11 +7,11 @@
   'use strict';
 
   const STATES = {
-    hungry: { title: 'Stephanie heeft trek', message: 'Geef mij een appel, dan kan ik weer mee op avontuur!', label: 'Stephanie kijkt hongerig' },
-    tired: { title: 'Stephanie is moe', message: 'Een dutje geeft mij weer energie.', label: 'Stephanie kijkt slaperig' },
-    grubby: { title: 'Stephanie wil in bad', message: 'Na het wassen glanst mijn vacht weer.', label: 'Stephanie wil graag gewassen worden' },
-    happy: { title: 'Stephanie is blij!', message: 'Zullen we samen spelen en Lumi helpen?', label: 'Stephanie kijkt heel blij' },
-    ready: { title: 'Stephanie staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Stephanie kijkt vriendelijk' }
+    hungry: { title: 'Tante Chantal heeft trek', message: 'Geef mij een appel, dan kan ik weer mee op avontuur!', label: 'Tante Chantal kijkt hongerig' },
+    tired: { title: 'Tante Chantal is moe', message: 'Een dutje geeft mij weer energie.', label: 'Tante Chantal kijkt slaperig' },
+    grubby: { title: 'Tante Chantal wil in bad', message: 'Na het wassen glanst mijn vacht weer.', label: 'Tante Chantal wil graag gewassen worden' },
+    happy: { title: 'Tante Chantal is blij!', message: 'Zullen we samen spelen en Lumi helpen?', label: 'Tante Chantal kijkt heel blij' },
+    ready: { title: 'Tante Chantal staat klaar', message: 'Aai mij of kies wat we samen gaan doen.', label: 'Tante Chantal kijkt vriendelijk' }
   };
 
   const CARE = {

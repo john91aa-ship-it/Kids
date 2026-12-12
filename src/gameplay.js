@@ -17,13 +17,13 @@
   function successMessage(mode) {
     const messages = {
       race: 'De wagen schiet door de volgende poort!',
-      forest: 'Stephanie legt een lichtgevend spoor neer!',
+      forest: 'Tante Chantal legt een lichtgevend spoor neer!',
       shop: 'Het juiste voorwerp gaat in de winkelmand!',
       river: 'Er verschijnt een stevige plank in de brug!',
       clock: 'Een klokdeur springt open!',
       rescue: 'Een slot van Lumi’s toren breekt!',
-      race3d: 'Stephanie rijdt door de juiste poort en haalt de schaduwkar in!',
-      balloon: 'De wind draait goed en Stephanie vliegt naar het volgende dier!',
+      race3d: 'Tante Chantal rijdt door de juiste poort en haalt de schaduwkar in!',
+      balloon: 'De wind draait goed en Tante Chantal vliegt naar het volgende dier!',
       treasure: 'Het juiste zandvak opent en de sleutel komt dichterbij!',
       rocket: 'De brandstofcel licht op en de raket blijft op koers!',
       duel: 'De gekozen schaduwsteen breekt en de poort wordt zwakker!'
