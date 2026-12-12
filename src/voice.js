@@ -6,8 +6,9 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const PROFILE = { lang: 'nl-NL', rate: 0.92, pitch: 1.08, volume: 1 };
-  const NATURAL_NAME = /google|microsoft|siri|enhanced|premium|natural|fenna|colette|lotte|claire|ellen|femke|nl-nl/i;
+  const PROFILE = { lang: 'nl-NL', rate: 0.94, pitch: 1.02, volume: 1, pause: 90 };
+  const VOICE_NAME = 'Tante Chantal · vaste appstem';
+  const NATURAL_NAME = /google|microsoft|siri|samsung|android|acapela|vocalizer|enhanced|premium|natural|fenna|colette|lotte|claire|ellen|femke|female|nl-nl/i;
   const ROBOT_NAME = /espeak|compact|robot|pico/i;
 
   function isDutch(voice) {
@@ -19,17 +20,15 @@
     let score = 0;
     if (/^nl-NL$/i.test(voice.lang || '')) score += 140;
     else if (isDutch(voice)) score += 110;
-    if (voice.localService) score += 18;
-    if (voice.default) score += 8;
-    if (NATURAL_NAME.test(voice.name || '')) score += 24;
-    if (ROBOT_NAME.test(voice.name || '')) score -= 45;
+    if (voice.localService) score += 8;
+    if (voice.default) score += 4;
+    if (NATURAL_NAME.test(voice.name || '')) score += 45;
+    if (ROBOT_NAME.test(voice.name || '')) score -= 80;
     return score;
   }
 
-  function chooseVoice(voices, preferredURI = '') {
+  function chooseVoice(voices) {
     const list = Array.isArray(voices) ? voices.filter(Boolean) : [];
-    const preferred = preferredURI && list.find(voice => voice.voiceURI === preferredURI);
-    if (preferred) return preferred;
     return [...list].sort((left, right) => scoreVoice(right) - scoreVoice(left))[0] || null;
   }
 
@@ -71,5 +70,5 @@
     return result;
   }
 
-  return { PROFILE, chooseVoice, chunks, isDutch, prepareText, scoreVoice };
+  return { PROFILE, VOICE_NAME, chooseVoice, chunks, isDutch, prepareText, scoreVoice };
 });

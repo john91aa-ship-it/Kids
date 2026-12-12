@@ -18,14 +18,17 @@ Tante Chantal is een Progressive Web App (PWA). De app werkt op Android en iPhon
 
 ## Productopbouw
 
-- **Avontuur:** één doorlopende campagne met vijf hoofdstukken, vaste voortgang en beloningen.
+- **Bouwclub:** het centrale startpunt met Chantal, bouwmunten, verzorgingsacties en het sleutelvangspel.
+- **Avontuur:** doorlopende reddingsreizen van vijf hoofdstukken. Na de finale kan een kind onbeperkt een nieuwe reis starten; sterren, munten en resultaten blijven behouden.
 - **Oefenplein:** losse training per leerdoel; oefenresultaten tellen mee, maar veranderen de campagne niet.
 - **Heldenboek:** voortgang, beheersing en persoonlijk leeradvies.
 - **Instellingen:** spelers, stem, toegankelijkheid, privacy en back-ups.
 
 De spel- en leerlogica staat in kleine modules onder `src/`. `campaign.js` beheert de hoofdstukken en ontgrendeling, `config.js` de leerlijnen, `learning.js` de hints en `gameplay.js` de spelterugkoppeling.
 
-`questions.js` maakt en controleert alle rekenvragen en zorgt dat het juiste antwoord altijd tussen de antwoordknoppen blijft staan. `config.js` bevat één gecontroleerde leerlijn voor groep 2 tot en met 8; het Oefenplein en de avonturen gebruiken diezelfde bron. `character.js` bevat leeftijdsgerichte, winterse en kindvriendelijke hypotheekteksten. `voice.js` kiest de natuurlijkste beschikbare Nederlandse toestelstem en geeft die een vaste vrolijke spreekstijl. De illustratie staat in `assets/tante-chantal.png`.
+`questions.js` maakt en controleert alle rekenvragen en zorgt dat het juiste antwoord altijd tussen de antwoordknoppen blijft staan. `config.js` bevat één gecontroleerde leerlijn voor groep 2 tot en met 8; het Oefenplein en de avonturen gebruiken diezelfde bron. `character.js` bevat leeftijdsgerichte, winterse en kindvriendelijke hypotheekteksten. `voice.js` vergrendelt de app op één Chantal-profiel, wacht op de Nederlandse stemmen van het toestel en kiest de natuurlijkste beschikbare stem. De illustratie staat in `assets/tante-chantal.png`.
+
+De Web Speech-techniek levert op ieder apparaat dezelfde snelheid, uitspraak en toonhoogte, maar niet gegarandeerd exact hetzelfde stemgeluid. Een volledig identieke offline stem vereist een meegeleverd opgenomen audiopakket of een lokaal spraakmodel.
 
 ## Kwaliteitscontrole
 

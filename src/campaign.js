@@ -79,10 +79,27 @@
     const index = CHAPTERS.findIndex(item => item.id === id);
     const won = index >= 0 && ratio >= 0.65;
     if (!won || index !== step(player)) return { won, advanced: false, complete: step(player) === CHAPTERS.length };
+    const completedBefore = Math.max(0, Math.floor(Number(player.journeysCompleted) || 0));
     player.campaignStep = Math.min(CHAPTERS.length, index + 1);
     player.campaignRewards = Array.isArray(player.campaignRewards) ? player.campaignRewards : [];
     if (!player.campaignRewards.includes(CHAPTERS[index].reward)) player.campaignRewards.push(CHAPTERS[index].reward);
+    if (player.campaignStep === CHAPTERS.length) {
+      player.journeysCompleted = completedBefore + 1;
+    }
     return { won: true, advanced: true, complete: player.campaignStep === CHAPTERS.length };
+  }
+
+  function journeysCompleted(player) {
+    const saved = Math.max(0, Math.floor(Number(player && player.journeysCompleted) || 0));
+    const legacyCompletion = step(player) === CHAPTERS.length ? 1 : 0;
+    return Math.max(saved, legacyCompletion);
+  }
+
+  function restart(player) {
+    if (!player || step(player) !== CHAPTERS.length) return false;
+    player.journeysCompleted = journeysCompleted(player);
+    player.campaignStep = 0;
+    return true;
   }
 
   function learningGoal(type, group) {
@@ -91,5 +108,5 @@
     return { domain, core, label: `${domain}: ${level}` };
   }
 
-  return { CHAPTERS, DOMAINS, GROUP_ADVENTURES, step, chapter, chapterForGroup, canStart, advance, learningGoal };
+  return { CHAPTERS, DOMAINS, GROUP_ADVENTURES, step, chapter, chapterForGroup, canStart, advance, journeysCompleted, restart, learningGoal };
 });
