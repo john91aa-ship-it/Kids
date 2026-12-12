@@ -8,6 +8,7 @@ Iedere versie wordt gecontroleerd op:
 - antwoordkeuze, invoervelden, hints, feedback en herhaalde moeilijke vragen;
 - vaste vraagvolgorde: doel, instructie, vraag, antwoord, feedback en vervolgactie;
 - Rekenrace 3D, Wolkenredding, Sleutelbaai, Sterrenvlucht en Schaduwpoort;
+- Tante Chantal gebruikt haar vaste illustratie en leeftijdsgerichte coaching voor groep 2–3, 4–5 en 6–8;
 - Oefenplein, tafelkeuze en leerstof voor groep 2 tot en met 8;
 - Heldenboek, spelerbeheer, back-up, geluid en rustmodus;
 - Android- en iPhone-layout, toetsenbordfocus en grote aanraakdoelen;
