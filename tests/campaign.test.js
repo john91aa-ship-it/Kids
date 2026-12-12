@@ -23,5 +23,6 @@ assert.equal(campaign.canStart(player, 'race3d'), true);
 assert.equal(campaign.advance({ campaignStep: 0 }, 'race3d', 0.64).advanced, false);
 assert.equal(campaign.learningGoal('clock', 4).core, 11);
 assert.match(campaign.learningGoal('fraction', 6).label, /Breuken/);
+assert.notEqual(campaign.chapterForGroup('balloon', 2).action, campaign.chapterForGroup('balloon', 8).action);
 
 console.log('Alle campagnetests zijn geslaagd.');

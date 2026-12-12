@@ -12,5 +12,8 @@ assert.match(character.line('success', 7, 0), /sterk/i);
 assert.match(character.sprite('test-character'), /assets\/tante-chantal\.png/);
 assert.match(character.sprite('test-character'), /<img/);
 assert.doesNotMatch(character.sprite(), /🦊/);
+assert.match(character.planLine(5, 0), /antwoord|keuze/i);
+assert.match(character.seasonalLine(3, 0, new Date('2026-12-20')), /kerst/i);
+assert.equal(character.seasonalLine(3, 0, new Date('2026-06-20')), '');
 
 console.log('Alle Tante Chantal-karaktertests zijn geslaagd.');
