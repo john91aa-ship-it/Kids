@@ -31,6 +31,7 @@ De spel- en leerlogica staat in kleine modules onder `src/`. `campaign.js` behee
 node tests/learning.test.js
 node tests/campaign.test.js
 node tests/game-ui.test.js
+node tests/pet-ui.test.js
 ```
 
 Voor elke release worden daarnaast alle vijf campagnemodi, het Oefenplein, de offline cache, mobiele navigatie en de instellingen handmatig gecontroleerd. De volledige checklist staat in `QUALITY.md`.

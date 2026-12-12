@@ -1,6 +1,6 @@
 /* © 2026 Jan Brink. Alle rechten voorbehouden. */
-const CACHE='rekenavontuur-v32-1';
-const ASSETS=['./','./index.html','./help.js','./src/config.js','./src/learning.js','./src/gameplay.js','./src/campaign.js','./src/game-ui.js?v=32-1','./manifest.webmanifest','./icons/icon.svg'];
+const CACHE='rekenavontuur-v33';
+const ASSETS=['./','./index.html','./help.js','./src/config.js','./src/learning.js','./src/gameplay.js','./src/campaign.js','./src/game-ui.js?v=32-1','./src/pet-ui.js?v=33','./manifest.webmanifest','./icons/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match('./index.html'))))});
