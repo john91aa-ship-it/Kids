@@ -1,4 +1,4 @@
-# RekenAvontuur installeren
+# Tante Chantal installeren
 
 ## Ontwikkelen en testen
 
@@ -14,7 +14,7 @@ Open daarna `http://localhost:8080`. Voer de belangrijkste logische tests uit me
 node tests/learning.test.js
 ```
 
-RekenAvontuur is een Progressive Web App (PWA). De app werkt op Android en iPhone/iPad en blijft na de eerste installatie offline bruikbaar.
+Tante Chantal is een Progressive Web App (PWA). De app werkt op Android en iPhone/iPad en blijft na de eerste installatie offline bruikbaar.
 
 ## Productopbouw
 
@@ -40,7 +40,7 @@ Voor elke release worden daarnaast alle vijf campagnemodi, het Oefenplein, de of
 
 1. Open de beveiligde website in Chrome.
 2. Tik op **App installeren** of kies **App installeren** in het browsermenu.
-3. Open RekenAvontuur voortaan via het pictogram op het startscherm.
+3. Open Tante Chantal voortaan via het pictogram op het startscherm.
 
 ## iPhone en iPad
 

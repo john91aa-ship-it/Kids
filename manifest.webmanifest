@@ -1,7 +1,7 @@
 {
-  "name": "RekenAvontuur",
-  "short_name": "Rekenen",
-  "description": "Een toegankelijk rekenspel voor groep 2 tot en met 5.",
+  "name": "Tante Chantal",
+  "short_name": "Chantal",
+  "description": "Een avontuurlijke platformgame om te leren rekenen in groep 2 tot en met 8.",
   "copyright": "© 2026 Jan Brink. Alle rechten voorbehouden.",
   "lang": "nl",
   "start_url": "./",

@@ -1,4 +1,4 @@
-# RekenAvontuur kwaliteitsprofiel
+# Tante Chantal kwaliteitsprofiel
 
 ## Releasecontrole
 
