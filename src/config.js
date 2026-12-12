@@ -13,7 +13,12 @@
     shop: { icon: '🛒', name: 'De Dierenwinkel', action: 'Stop iets in de mand' },
     river: { icon: '🌊', name: 'De Getallenrivier', action: 'Plaats een brugplank' },
     clock: { icon: '🕰️', name: 'Het Klokkasteel', action: 'Open een klokdeur' },
-    rescue: { icon: '🏰', name: 'Red Lumi', action: 'Breek een slot van de toren' }
+    rescue: { icon: '🏰', name: 'Red Lumi', action: 'Breek een slot van de toren' },
+    race3d: { icon: '🏎️', name: 'Het gestolen licht', action: 'Haal de schaduwkar in' },
+    balloon: { icon: '🎈', name: 'Storm boven het bos', action: 'Vlieg naar het volgende dier' },
+    treasure: { icon: '🔑', name: 'Sleutelbaai', action: 'Open het volgende zandvak' },
+    rocket: { icon: '🚀', name: 'De sterrenvlucht', action: 'Vul de volgende brandstofcel' },
+    duel: { icon: '🛡️', name: 'De schaduwpoort', action: 'Breek de volgende schaduwsteen' }
   };
 
   const CURRICULA = {
@@ -26,9 +31,27 @@
     8: { race: ['decimal', 'percent'], forest: ['fraction', 'ratio'], shop: ['money', 'percent'], river: ['area', 'scale'], clock: ['average', 'clock'], rescue: ['decimal', 'fraction', 'percent', 'ratio', 'area', 'scale', 'average'] }
   };
 
+  const LEARNING_DOMAINS = {
+    count: ['Getallen', 10], next: ['Getallen', 10], compare: ['Getallen', 10],
+    plus: ['Getallen en bewerkingen', 10], minus: ['Getallen en bewerkingen', 10],
+    split: ['Getallen en bewerkingen', 10], tables: ['Getallen en bewerkingen', 10],
+    divide: ['Getallen en bewerkingen', 10], place: ['Getallen', 10],
+    fraction: ['Breuken', 10], decimal: ['Decimale getallen', 10],
+    percent: ['Verhoudingen', 10], ratio: ['Verhoudingen', 10],
+    clock: ['Grootheden en eenheden', 11], money: ['Grootheden en eenheden', 11],
+    measure: ['Grootheden en eenheden', 11], area: ['Meetkunde', 14],
+    scale: ['Meetkunde', 14], average: ['Data', 12], story: ['Probleemoplossen', 15]
+  };
+
   function curriculumFor(group) {
     return CURRICULA[group] || CURRICULA[2];
   }
 
-  return { MISSION_ORDER, MISSIONS, CURRICULA, curriculumFor };
+  function learningGoalFor(type, group) {
+    const [domain, coreGoal] = LEARNING_DOMAINS[type] || ['Wiskundig probleemoplossen', 15];
+    const level = group <= 3 ? 'met concreet materiaal en herkenbare situaties' : group <= 5 ? 'met modellen en een eigen rekenstrategie' : 'toegepast in nieuwe en praktische situaties';
+    return { domain, coreGoal, level, label: `${domain}: ${level}` };
+  }
+
+  return { MISSION_ORDER, MISSIONS, CURRICULA, LEARNING_DOMAINS, curriculumFor, learningGoalFor };
 });
