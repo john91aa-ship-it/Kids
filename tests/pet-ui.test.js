@@ -10,10 +10,11 @@ assert.equal(petUI.mood({ food: 90, energy: 90, clean: 90, happy: 90 }), 'happy'
 assert.equal(petUI.mood({ food: 60, energy: 60, clean: 60, happy: 60 }), 'ready');
 
 const mascot = petUI.mascot({ food: 90, energy: 90, clean: 90, happy: 90 });
-assert.match(mascot, /<svg/);
+assert.match(mascot, /<img/);
+assert.match(mascot, /assets\/tante-chantal\.png/);
 assert.match(mascot, /mood-happy/);
-assert.match(mascot, /aria-label="Tante Chantal kijkt heel blij"/);
-assert.match(mascot, /milo-heart/);
+assert.match(mascot, /aria-label="Tante Chantal staat trots met haar gouden sleutel"/);
+assert.doesNotMatch(mascot, /🦊/);
 
 const fed = petUI.care({ food: 40, clean: 50, energy: 60, happy: 50, coins: 5 }, 'feed');
 assert.equal(fed.ok, true);
