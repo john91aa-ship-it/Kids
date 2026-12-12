@@ -15,4 +15,20 @@ assert.match(mascot, /mood-happy/);
 assert.match(mascot, /aria-label="Stephanie kijkt heel blij"/);
 assert.match(mascot, /milo-heart/);
 
+const fed = petUI.care({ food: 40, clean: 50, energy: 60, happy: 50, coins: 5 }, 'feed');
+assert.equal(fed.ok, true);
+assert.equal(fed.pet.food, 65);
+assert.equal(fed.pet.happy, 54);
+assert.equal(fed.pet.coins, 3);
+
+const played = petUI.care({ food: 80, clean: 80, energy: 50, happy: 60, coins: 2 }, 'play');
+assert.equal(played.pet.happy, 78);
+assert.equal(played.pet.energy, 45);
+assert.equal(played.pet.coins, 1);
+
+const noCoins = petUI.care({ food: 40, clean: 80, energy: 80, happy: 60, coins: 0 }, 'feed');
+assert.equal(noCoins.ok, false);
+assert.equal(noCoins.reason, 'coins');
+assert.equal(noCoins.pet.food, 40);
+
 console.log('Alle huisdiertests zijn geslaagd.');
