@@ -6,6 +6,7 @@ Iedere versie wordt gecontroleerd op:
 
 - campagnevoortgang en vergrendeling van alle vijf hoofdstukken;
 - antwoordkeuze, invoervelden, hints, feedback en herhaalde moeilijke vragen;
+- vaste vraagvolgorde: doel, instructie, vraag, antwoord, feedback en vervolgactie;
 - Rekenrace 3D, Wolkenredding, Sleutelbaai, Sterrenvlucht en Schaduwpoort;
 - Oefenplein, tafelkeuze en leerstof voor groep 2 tot en met 8;
 - Heldenboek, spelerbeheer, back-up, geluid en rustmodus;
