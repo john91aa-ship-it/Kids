@@ -1,5 +1,5 @@
 /* © 2026 Jan Brink. Alle rechten voorbehouden. */
-const CACHE='rekenavontuur-v25';
+const CACHE='rekenavontuur-v26';
 const ASSETS=['./','./index.html','./help.js','./src/config.js','./src/learning.js','./src/gameplay.js','./manifest.webmanifest','./icons/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
