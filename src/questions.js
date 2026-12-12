@@ -180,22 +180,48 @@
       details.hour = hour;
       details.minutes = minute;
     } else if (type === 'money') {
-      a = rnd(5, level === 3 ? 20 : 50);
-      b = rnd(1, a);
-      answer = a - b;
-      text = `Je hebt €${a} en betaalt €${b}. Hoeveel euro houd je over?`;
-      hint = `Trek ${b} af van ${a}.`;
+      if (level <= 5) {
+        const limit = level === 3 ? 20 : level === 4 ? 50 : 100;
+        a = rnd(5, limit);
+        b = rnd(1, a);
+        answer = a - b;
+      } else {
+        a = rnd(500, level >= 8 ? 25000 : 10000) / 100;
+        b = rnd(100, Math.round(a * 100)) / 100;
+        answer = Number((a - b).toFixed(2));
+      }
+      text = `Je hebt €${a.toLocaleString('nl-NL', { minimumFractionDigits: level >= 6 ? 2 : 0 })} en betaalt €${b.toLocaleString('nl-NL', { minimumFractionDigits: level >= 6 ? 2 : 0 })}. Hoeveel houd je over?`;
+      hint = `Trek het betaalde bedrag af van het bedrag waarmee je begon.`;
     } else if (type === 'story') {
-      a = rnd(2, Math.max(4, Math.floor(max / 2)));
-      b = rnd(1, Math.max(2, Math.floor(max / 3)));
-      answer = a + b;
-      text = `Er spelen ${a} dieren in de tuin. Er komen ${b} dieren bij. Hoeveel dieren zijn er samen?`;
-      hint = `Leg eerst ${a} blokjes neer en doe er ${b} bij.`;
+      if (level <= 3) {
+        a = rnd(2, Math.max(4, Math.floor(max / 2)));
+        b = rnd(1, Math.max(2, Math.floor(max / 3)));
+        answer = a + b;
+        text = `Er spelen ${a} dieren in de tuin. Er komen ${b} dieren bij. Hoeveel dieren zijn er samen?`;
+        hint = `Leg eerst ${a} blokjes neer en doe er ${b} bij.`;
+        details.operation = 'add';
+      } else if (level <= 5) {
+        a = rnd(2, level === 4 ? 6 : 12);
+        b = rnd(2, 10);
+        answer = a * b;
+        text = `Er staan ${a} manden met in elke mand ${b} appels. Hoeveel appels zijn dat samen?`;
+        hint = `Maak ${a} gelijke groepjes van ${b}.`;
+        details.operation = 'multiply';
+      } else {
+        a = rnd(3, level >= 8 ? 24 : 12);
+        b = rnd(4, level >= 8 ? 20 : 12);
+        const used = rnd(1, Math.max(1, Math.floor(a * b / 3)));
+        answer = a * b - used;
+        text = `Voor een actie staan ${a} dozen met ${b} kaarten klaar. Er worden ${used} kaarten gebruikt. Hoeveel kaarten blijven over?`;
+        hint = `Bereken eerst ${a} × ${b} en trek daarna ${used} af.`;
+        details.operation = 'multiply-minus';
+        details.used = used;
+      }
     } else if (type === 'fraction') {
       const denominators = level === 4 ? [2, 4] : level === 5 ? [2, 4, 5, 10] : [2, 3, 4, 5, 8, 10];
       const denominator = denominators[rnd(0, denominators.length - 1)];
-      const numerator = level <= 5 ? 1 : rnd(1, denominator - 1);
-      const part = rnd(2, level <= 5 ? 10 : 15);
+      const numerator = level <= 4 ? 1 : rnd(1, denominator - 1);
+      const part = rnd(2, level <= 5 ? 10 : level <= 6 ? 15 : 30);
       a = part * denominator;
       b = denominator;
       answer = part * numerator;
@@ -208,46 +234,71 @@
       text = `Hoeveel centimeter is ${a} meter?`;
       hint = 'Eén meter is 100 centimeter.';
     } else if (type === 'decimal') {
-      a = rnd(10, 999) / 10;
-      b = rnd(1, 99) / 10;
-      answer = Number((a + b).toFixed(1));
-      text = `${a.toLocaleString('nl-NL')} + ${b.toLocaleString('nl-NL')} = ?`;
-      hint = 'Zet de komma’s onder elkaar en tel per plaats op.';
+      if (level <= 6) {
+        a = rnd(10, 999) / 10;
+        b = rnd(1, 99) / 10;
+        answer = Number((a + b).toFixed(1));
+        details.operation = 'add';
+        text = `${a.toLocaleString('nl-NL')} + ${b.toLocaleString('nl-NL')} = ?`;
+        hint = 'Zet de komma’s onder elkaar en tel per plaats op.';
+      } else if (level === 7) {
+        a = rnd(100, 9999) / 100;
+        b = rnd(1, Math.round(a * 100)) / 100;
+        answer = Number((a - b).toFixed(2));
+        details.operation = 'subtract';
+        text = `${a.toLocaleString('nl-NL')} − ${b.toLocaleString('nl-NL')} = ?`;
+        hint = 'Zet de komma’s onder elkaar en trek per plaats af.';
+      } else {
+        a = rnd(11, 999) / 10;
+        b = rnd(2, 9);
+        answer = Number((a * b).toFixed(1));
+        details.operation = 'multiply';
+        text = `${a.toLocaleString('nl-NL')} × ${b} = ?`;
+        hint = 'Reken eerst zonder komma en plaats de komma daarna terug.';
+      }
     } else if (type === 'percent') {
-      a = [10, 20, 25, 50, 75][rnd(0, 4)];
-      b = [20, 40, 60, 80, 100, 120, 200][rnd(0, 6)];
+      const percentages = level <= 6 ? [10, 25, 50] : level === 7 ? [5, 10, 20, 25, 50, 75] : [5, 10, 15, 20, 25, 40, 50, 75];
+      const bases = level <= 6 ? [20, 40, 60, 80, 100, 200] : [40, 60, 80, 100, 120, 160, 200, 400];
+      a = percentages[rnd(0, percentages.length - 1)];
+      b = bases[rnd(0, bases.length - 1)];
       answer = a * b / 100;
-      text = `Wat is ${a}% van ${b}?`;
+      text = level >= 8 ? `Een bedrag is €${b}. Hoeveel euro is ${a}% daarvan?` : `Wat is ${a}% van ${b}?`;
       hint = `Bereken eerst 10% of 25% van ${b}.`;
     } else if (type === 'ratio') {
-      a = rnd(1, 5);
-      b = rnd(2, 6);
-      const factor = rnd(2, 8);
+      a = rnd(1, level >= 8 ? 8 : 5);
+      b = rnd(2, level >= 8 ? 12 : 6);
+      const factor = rnd(2, level <= 6 ? 5 : level === 7 ? 8 : 12);
       answer = b * factor;
-      text = `De verhouding is ${a} : ${b}. Als het eerste deel ${a * factor} is, hoe groot is het tweede deel?`;
+      text = level >= 8
+        ? `Een recept gebruikt ${a} delen sap en ${b} delen water. Je gebruikt ${a * factor} delen sap. Hoeveel delen water horen daarbij?`
+        : `De verhouding is ${a} : ${b}. Als het eerste deel ${a * factor} is, hoe groot is het tweede deel?`;
       hint = `Beide delen worden ${factor} keer zo groot.`;
       details.factor = factor;
     } else if (type === 'area') {
-      a = rnd(3, 20);
-      b = rnd(2, 15);
-      answer = a * b;
+      a = level >= 8 ? rnd(30, 250) / 10 : rnd(3, level >= 7 ? 30 : 20);
+      b = level >= 8 ? rnd(20, 180) / 10 : rnd(2, level >= 7 ? 20 : 15);
+      answer = Number((a * b).toFixed(level >= 8 ? 2 : 0));
       text = `Een rechthoek is ${a} m lang en ${b} m breed. Wat is de oppervlakte in m²?`;
       hint = 'Vermenigvuldig de lengte met de breedte.';
     } else if (type === 'scale') {
-      a = [100, 200, 500, 1000][rnd(0, 3)];
-      b = rnd(2, 12);
+      const scales = level >= 8 ? [500, 1000, 2500, 5000] : [100, 200, 500, 1000];
+      a = scales[rnd(0, scales.length - 1)];
+      b = rnd(2, level >= 8 ? 20 : 12);
       answer = a * b;
       text = `Op een kaart is 1 cm in werkelijkheid ${a} meter. Hoeveel meter is ${b} cm?`;
       hint = `Vermenigvuldig ${b} met ${a}.`;
     } else if (type === 'average') {
       const base = rnd(8, 30);
       const difference = rnd(1, Math.min(8, base));
-      a = base - difference;
-      b = base + difference;
+      const values = level >= 8
+        ? [base - difference, base - 1, base + 1, base + difference]
+        : [base - difference, base, base + difference];
+      a = values[0];
+      b = values.at(-1);
       answer = base;
-      text = `Wat is het gemiddelde van ${a}, ${base} en ${b}?`;
-      hint = 'Tel de drie getallen op en deel door 3.';
-      details.values = [a, base, b];
+      text = `Wat is het gemiddelde van ${values.join(', ')}?`;
+      hint = `Tel de ${values.length} getallen op en deel door ${values.length}.`;
+      details.values = values;
     } else {
       throw new Error(`Onbekend vraagtype: ${type}`);
     }
@@ -279,14 +330,18 @@
       tables: () => a * b,
       divide: () => a / b,
       place: () => Math.floor(a / 10) % 10,
-      money: () => a - b,
-      story: () => a + b,
+      money: () => Number((a - b).toFixed(2)),
+      story: () => question.operation === 'multiply' ? a * b : question.operation === 'multiply-minus' ? a * b - question.used : a + b,
       fraction: () => a / b * question.numerator,
       measure: () => a * 100,
-      decimal: () => Number((a + b).toFixed(1)),
+      decimal: () => question.operation === 'subtract'
+        ? Number((a - b).toFixed(2))
+        : question.operation === 'multiply'
+          ? Number((a * b).toFixed(1))
+          : Number((a + b).toFixed(1)),
       percent: () => a * b / 100,
       ratio: () => b * question.factor,
-      area: () => a * b,
+      area: () => Number((a * b).toFixed(2)),
       scale: () => a * b,
       average: () => question.values.reduce((sum, value) => sum + value, 0) / question.values.length
     }[type];

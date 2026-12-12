@@ -31,6 +31,18 @@
     8: { race: ['decimal', 'percent'], forest: ['fraction', 'ratio'], shop: ['money', 'percent'], river: ['area', 'scale'], clock: ['average', 'clock'], rescue: ['decimal', 'fraction', 'percent', 'ratio', 'area', 'scale', 'average'] }
   };
 
+  // Dit is het normale aanbod per jaargroep. Het Oefenplein gebruikt dezelfde
+  // bron als de avonturen, zodat een wijziging nooit maar op één plek belandt.
+  const GROUP_TYPES = {
+    2: ['count', 'next', 'compare', 'plus', 'minus', 'split', 'clock', 'story'],
+    3: ['next', 'compare', 'plus', 'minus', 'split', 'place', 'clock', 'money', 'story'],
+    4: ['plus', 'minus', 'split', 'tables', 'divide', 'place', 'clock', 'money', 'story', 'fraction', 'measure'],
+    5: ['plus', 'minus', 'tables', 'divide', 'place', 'clock', 'money', 'story', 'fraction', 'measure'],
+    6: ['plus', 'minus', 'tables', 'divide', 'place', 'decimal', 'clock', 'money', 'story', 'fraction', 'percent', 'ratio', 'measure', 'area'],
+    7: ['plus', 'minus', 'tables', 'divide', 'place', 'decimal', 'clock', 'money', 'story', 'fraction', 'percent', 'ratio', 'measure', 'area', 'scale', 'average'],
+    8: ['plus', 'minus', 'tables', 'divide', 'place', 'decimal', 'clock', 'money', 'story', 'fraction', 'percent', 'ratio', 'measure', 'area', 'scale', 'average']
+  };
+
   const LEARNING_DOMAINS = {
     count: ['Getallen', 10], next: ['Getallen', 10], compare: ['Getallen', 10],
     plus: ['Getallen en bewerkingen', 10], minus: ['Getallen en bewerkingen', 10],
@@ -47,11 +59,43 @@
     return CURRICULA[group] || CURRICULA[2];
   }
 
+  function typesForGroup(group) {
+    return [...(GROUP_TYPES[group] || GROUP_TYPES[2])];
+  }
+
+  function groupsForType(type) {
+    return Object.keys(GROUP_TYPES)
+      .map(Number)
+      .filter(group => GROUP_TYPES[group].includes(type));
+  }
+
+  function isTypeForGroup(type, group) {
+    return typesForGroup(group).includes(type);
+  }
+
+  function questionGroup(selectedGroup, adaptiveLevel, curve = 0) {
+    const selected = Math.max(2, Math.min(8, Number(selectedGroup) || 2));
+    const lower = Math.max(2, selected - 1);
+    return Math.max(lower, Math.min(selected, (Number(adaptiveLevel) || selected) + Number(curve || 0)));
+  }
+
   function learningGoalFor(type, group) {
     const [domain, coreGoal] = LEARNING_DOMAINS[type] || ['Wiskundig probleemoplossen', 15];
     const level = group <= 3 ? 'met concreet materiaal en herkenbare situaties' : group <= 5 ? 'met modellen en een eigen rekenstrategie' : 'toegepast in nieuwe en praktische situaties';
     return { domain, coreGoal, level, label: `${domain}: ${level}` };
   }
 
-  return { MISSION_ORDER, MISSIONS, CURRICULA, LEARNING_DOMAINS, curriculumFor, learningGoalFor };
+  return {
+    MISSION_ORDER,
+    MISSIONS,
+    CURRICULA,
+    GROUP_TYPES,
+    LEARNING_DOMAINS,
+    curriculumFor,
+    groupsForType,
+    isTypeForGroup,
+    learningGoalFor,
+    questionGroup,
+    typesForGroup
+  };
 });

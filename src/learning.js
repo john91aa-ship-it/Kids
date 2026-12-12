@@ -25,10 +25,18 @@
     place: q => [`Lees ${q.a} van rechts naar links.`, 'Het eerste cijfer is van de eenheden.', 'Het tweede cijfer is van de tientallen.'],
     money: q => [`Leg €${q.a} klaar.`, `Haal €${q.b} weg.`, `Tel het geld dat overblijft.`],
     clock: () => ['De korte wijzer vertelt het uur.', 'De lange wijzer vertelt de minuten.', 'Lees ze in die volgorde.'],
-    story: q => [`Leg eerst ${q.a} neer.`, `Leg er ${q.b} naast.`, `Tel nu alles één keer.`],
+    story: q => q.operation === 'multiply'
+      ? [`Er zijn ${q.a} gelijke manden.`, `In elke mand zitten ${q.b} appels.`, `Bereken ${q.a} × ${q.b}.`]
+      : q.operation === 'multiply-minus'
+        ? [`Bereken eerst ${q.a} × ${q.b}.`, `Daarna worden ${q.used} kaarten gebruikt.`, `Trek ${q.used} van het totaal af.`]
+        : [`Leg eerst ${q.a} neer.`, `Leg er ${q.b} naast.`, `Tel nu alles één keer.`],
     fraction: q => [`Verdeel ${q.a} in ${q.b} gelijke delen.`, `Bereken eerst hoeveel 1/${q.b} is.`, `Neem daarvan ${q.numerator} ${q.numerator === 1 ? 'deel' : 'delen'}.`],
     measure: q => ['Eén meter is 100 centimeter.', `Je hebt ${q.a} meter.`, `Vermenigvuldig ${q.a} met 100.`],
-    decimal: () => ['Zet de komma’s precies onder elkaar.', 'Tel eerst de tienden op.', 'Tel daarna de hele getallen en controleer de komma.'],
+    decimal: q => q.operation === 'subtract'
+      ? ['Zet de komma’s precies onder elkaar.', 'Trek van rechts naar links af.', 'Controleer of de komma op dezelfde plek blijft.']
+      : q.operation === 'multiply'
+        ? ['Reken eerst alsof er geen komma staat.', `Vermenigvuldig daarna met ${q.b}.`, 'Plaats de komma terug en schat of je antwoord past.']
+        : ['Zet de komma’s precies onder elkaar.', 'Tel eerst de tienden op.', 'Tel daarna de hele getallen en controleer de komma.'],
     percent: q => [`${q.a}% betekent ${q.a} van elke 100.`, `Bereken eerst 10% of 1%.`, 'Bouw daarmee het gevraagde percentage op.'],
     ratio: q => [`Lees de verhouding ${q.a} op ${q.b}.`, 'Zoek hoeveel keer de hoeveelheid verandert.', 'Vermenigvuldig beide delen met hetzelfde getal.'],
     area: q => [`De lengte is ${q.a}.`, `De breedte is ${q.b}.`, 'Oppervlakte = lengte × breedte.'],

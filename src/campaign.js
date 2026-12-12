@@ -13,6 +13,30 @@
     { id: 'duel', icon: '🛡️🏰', title: 'De laatste schaduwpoort', scene: '🛡️ 🏰 🦉', goal: 'Breek de schaduwstenen en bevrijd Lumi.', action: 'Kies de steen met de juiste uitkomst.', reward: '🦉 Lumi gered' }
   ];
 
+  const GROUP_ADVENTURES = {
+    young: {
+      race3d: { goal: 'Haal het lichtje terug voor Lumi.', action: 'Tel of reken en kies de goede poort.' },
+      balloon: { goal: 'Help de bosdieren veilig uit de wolken.', action: 'Kies met jouw antwoord naar welk dier de ballon vliegt.' },
+      treasure: { goal: 'Zoek de sleutel die in het zand verstopt ligt.', action: 'Los de kleine rekensom op en open één zandvak.' },
+      rocket: { goal: 'Breng een fonkelende ster naar Lumi.', action: 'Geef de raket met jouw antwoord precies genoeg brandstof.' },
+      duel: { goal: 'Open samen de poort en bevrijd Lumi.', action: 'Kies de goede steen. Iedere som maakt de poort zachter.' }
+    },
+    middle: {
+      race3d: { goal: 'Achtervolg de schaduwkar en win Lumi’s lichtkristal terug.', action: 'Bereken de routecode en kies de juiste poort.' },
+      balloon: { goal: 'Red de bosdieren voordat de schaduwstorm terugkomt.', action: 'Bereken de windcode en stuur de ballon naar het goede dier.' },
+      treasure: { goal: 'Vind de kasteelsleutel op Sleutelbaai.', action: 'Los het raadsel op en open het juiste zandvak.' },
+      rocket: { goal: 'Breng het sterrenlicht naar de donkere uitkijktoren.', action: 'Bereken de brandstofcode en houd de raket op koers.' },
+      duel: { goal: 'Breek de laatste schaduwstenen en bevrijd Lumi.', action: 'Kies de steen met de juiste uitkomst en controleer je plan.' }
+    },
+    senior: {
+      race3d: { goal: 'Onderschep de schaduwkar voordat het lichtkristal verdwijnt.', action: 'Analyseer de berekening en neem de snelste juiste route.' },
+      balloon: { goal: 'Coördineer de redding van de bosdieren in de schaduwstorm.', action: 'Bereken de windroute en controleer of je uitkomst logisch is.' },
+      treasure: { goal: 'Ontcijfer de kaart en lokaliseer de sleutel van het kasteel.', action: 'Los de code op en kies het vak dat bij je berekening past.' },
+      rocket: { goal: 'Herstel de lichtverbinding met de uitkijktoren.', action: 'Bereken de brandstofcode en controleer koers en uitkomst.' },
+      duel: { goal: 'Combineer alles wat je leerde en bevrijd Lumi.', action: 'Kies een strategie, controleer je antwoord en breek de juiste steen.' }
+    }
+  };
+
   const DOMAINS = {
     count: ['Getallen', 10], next: ['Getallen', 10], compare: ['Getallen', 10],
     plus: ['Getallen en bewerkingen', 10], minus: ['Getallen en bewerkingen', 10],
@@ -32,6 +56,18 @@
 
   function chapter(id) {
     return CHAPTERS.find(item => item.id === id) || CHAPTERS[0];
+  }
+
+  function ageBand(group) {
+    const level = Number(group) || 2;
+    if (level <= 3) return 'young';
+    if (level <= 5) return 'middle';
+    return 'senior';
+  }
+
+  function chapterForGroup(id, group) {
+    const base = chapter(id);
+    return { ...base, ...(GROUP_ADVENTURES[ageBand(group)][base.id] || {}) };
   }
 
   function canStart(player, id) {
@@ -55,5 +91,5 @@
     return { domain, core, label: `${domain}: ${level}` };
   }
 
-  return { CHAPTERS, DOMAINS, step, chapter, canStart, advance, learningGoal };
+  return { CHAPTERS, DOMAINS, GROUP_ADVENTURES, step, chapter, chapterForGroup, canStart, advance, learningGoal };
 });
