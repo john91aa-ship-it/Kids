@@ -1,6 +1,38 @@
 # RekenAvontuur installeren
 
+## Ontwikkelen en testen
+
+De app gebruikt gewone HTML, CSS en JavaScript zonder bouwstap. De code onder `src/` bevat de missieconfiguratie, leerlogica en spelterugkoppeling. Start lokaal een eenvoudige webserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open daarna `http://localhost:8080`. Voer de belangrijkste logische tests uit met:
+
+```bash
+node tests/learning.test.js
+```
+
 RekenAvontuur is een Progressive Web App (PWA). De app werkt op Android en iPhone/iPad en blijft na de eerste installatie offline bruikbaar.
+
+## Productopbouw
+
+- **Avontuur:** één doorlopende campagne met vijf hoofdstukken, vaste voortgang en beloningen.
+- **Oefenplein:** losse training per leerdoel; oefenresultaten tellen mee, maar veranderen de campagne niet.
+- **Heldenboek:** voortgang, beheersing en persoonlijk leeradvies.
+- **Instellingen:** spelers, stem, toegankelijkheid, privacy en back-ups.
+
+De spel- en leerlogica staat in kleine modules onder `src/`. `campaign.js` beheert de hoofdstukken en ontgrendeling, `config.js` de leerlijnen, `learning.js` de hints en `gameplay.js` de spelterugkoppeling.
+
+## Kwaliteitscontrole
+
+```bash
+node tests/learning.test.js
+node tests/campaign.test.js
+```
+
+Voor elke release worden daarnaast alle vijf campagnemodi, het Oefenplein, de offline cache, mobiele navigatie en de instellingen handmatig gecontroleerd. De volledige checklist staat in `QUALITY.md`.
 
 ## Android
 

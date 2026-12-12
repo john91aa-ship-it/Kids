@@ -1,0 +1,21 @@
+# RekenAvontuur kwaliteitsprofiel
+
+## Releasecontrole
+
+Iedere versie wordt gecontroleerd op:
+
+- campagnevoortgang en vergrendeling van alle vijf hoofdstukken;
+- antwoordkeuze, invoervelden, hints, feedback en herhaalde moeilijke vragen;
+- Rekenrace 3D, Wolkenredding, Sleutelbaai, Sterrenvlucht en Schaduwpoort;
+- Oefenplein, tafelkeuze en leerstof voor groep 2 tot en met 8;
+- Heldenboek, spelerbeheer, back-up, geluid en rustmodus;
+- Android- en iPhone-layout, toetsenbordfocus en grote aanraakdoelen;
+- installatie en offline starten via de service worker.
+
+## Gegevens en privacy
+
+De app werkt zonder account, advertenties, chat of analyse-tracker. Spelers en resultaten staan uitsluitend in lokale browseropslag. Een ouder kan een back-up exporteren, importeren of de voortgang verwijderen.
+
+## Onderhoud
+
+De campagne-, leer- en spelregels zijn gescheiden modules met Node-tests. Een release verhoogt het cacheversienummer in `sw.js`, zodat geïnstalleerde apps de nieuwe bestanden ophalen.
